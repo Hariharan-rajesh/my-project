@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        /* Container */
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        /* Heading */
+        .container h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Class Grid */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        /* Class Buttons */
+        .class-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+        }
+
+        /* Colors for Different Classes */
+        .class-6A { background-color: #007BFF; } /* Blue */
+        .class-6B { background-color: #28A745; } /* Green */
+        .class-6C { background-color: #DC3545; } /* Red */
+        .class-7A { background-color: #FFC107; } /* Yellow */
+        .class-7B { background-color: #6F42C1; } /* Purple */
+        .class-7C { background-color: #FD7E14; } /* Orange */
+        .class-8A { background-color: #795548; } /* Brown */
+        .class-8B { background-color: #17A2B8; } /* Teal */
+        .class-9A { background-color: #20C997; } /* Light Green */
+        .class-9B { background-color: #E83E8C; } /* Pink */
+        .class-9C { background-color: #6610F2; } /* Dark Purple */
+        .class-10A { background-color: #FFCD39; } /* Gold */
+        .class-10B { background-color: #D63384; } /* Rose */
+        .class-10C { background-color: #FF5733; } /* Bright Orange */
+
+        /* Hover Effects */
+        .class-btn:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Select a Class</h2>
+        <div class="class-grid">
+            <button class="class-btn class-6A" onclick="window.location.href='student-table.html?class=6A'">6th A</button>
+            <button class="class-btn class-6B" onclick="window.location.href='student-table.html?class=6B'">6th B</button>
+            <button class="class-btn class-6C" onclick="window.location.href='student-table.html?class=6C'">6th C</button>
+            <button class="class-btn class-7A" onclick="window.location.href='student-table.html?class=7A'">7th A</button>
+            <button class="class-btn class-7B" onclick="window.location.href='student-table.html?class=7B'">7th B</button>
+            <button class="class-btn class-7C" onclick="window.location.href='student-table.html?class=7C'">7th C</button>
+            <button class="class-btn class-8A" onclick="window.location.href='student-table.html?class=8A'">8th A</button>
+            <button class="class-btn class-8B" onclick="window.location.href='student-table.html?class=8B'">8th B</button>
+            <button class="class-btn class-9A" onclick="window.location.href='student-table.html?class=9A'">9th A</button>
+            <button class="class-btn class-9B" onclick="window.location.href='student-table.html?class=9B'">9th B</button>
+            <button class="class-btn class-9C" onclick="window.location.href='student-table.html?class=9C'">9th C</button>
+            <button class="class-btn class-10A" onclick="window.location.href='student-table.html?class=10A'">10th A</button>
+            <button class="class-btn class-10B" onclick="window.location.href='student-table.html?class=10B'">10th B</button>
+            <button class="class-btn class-10C" onclick="window.location.href='student-table.html?class=10C'">10th C</button>
+        </div>
+    </div>
+</body>
+</html>

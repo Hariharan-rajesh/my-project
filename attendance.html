@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mark Attendance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: white;
+      padding: 30px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    select {
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .btns {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .submit-btn, .cancel-btn {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background-color: #28a745;
+      color: white;
+    }
+    .cancel-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+    .submit-btn:hover {
+      background-color: #218838;
+    }
+    .cancel-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Mark Attendance</h2>
+
+  <div>
+    <strong>Class:</strong> <span id="className"></span><br>
+    <strong>Date:</strong> <span id="selectedDate"></span>
+  </div>
+
+  <form id="attendanceForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Name</th>
+          <th>Attendance</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody">
+        <!-- Student rows will be inserted here -->
+      </tbody>
+    </table>
+
+    <div class="btns">
+      <button type="button" class="submit-btn" onclick="submitAttendance()">Submit</button>
+      <button type="button" class="cancel-btn" onclick="window.history.back()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const className = sessionStorage.getItem('className');
+  const selectedDate = sessionStorage.getItem('selectedDate');
+  const facultyID = sessionStorage.getItem('facultyID');
+
+  document.getElementById('className').innerText = className;
+  document.getElementById('selectedDate').innerText = selectedDate;
+
+  // Load students for the selected class
+  fetch(`php/get_students.php?class_name=${className}`)
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById('studentTableBody');
+      data.forEach(student => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${student.reg_no}</td>
+          <td>${student.name}</td>
+          <td>
+            <select name="attendance_${student.reg_no}">
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    });
+
+  function submitAttendance() {
+    const formData = new FormData();
+    formData.append("faculty_id", facultyID);
+    formData.append("class_name", className);
+    formData.append("date", selectedDate);
+
+    const selects = document.querySelectorAll("select");
+    selects.forEach(sel => {
+      const reg_no = sel.name.replace("attendance_", "");
+      const status = sel.value;
+      formData.append("attendance[" + reg_no + "]", status);
+    });
+
+    fetch("php/save_attendance.php", {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+      alert(data);
+      window.location.href = "faculty-actions.html";
+    })
+    .catch(err => {
+      console.error("Error:", err);
+      alert("Error saving attendance.");
+    });
+  }
+</script>
+
+</body>
+</html>

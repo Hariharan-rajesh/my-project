@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty Dashboard</title>
+  <style>
+    body {
+      background-color: #f5f6fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      width: 60%;
+      background: white;
+      padding: 30px;
+      margin: 50px auto;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    .info {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+    .button-group {
+      margin-top: 30px;
+    }
+    .btn {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .btn-secondary {
+      background-color: #28a745;
+    }
+    .btn-secondary:hover {
+      background-color: #1e7e34;
+    }
+    .handled-class {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Welcome, <span id="facultyName"></span></h2>
+  <div class="info">ID: <span id="facultyID"></span></div>
+  <div class="info">Qualification: <span id="facultyQualification"></span></div>
+
+  <div class="handled-class">
+    Handled Classes: <span id="handledClasses"></span>
+  </div>
+
+  <div class="handled-class">
+    Class Teacher of: <span id="classTeacherOf"></span>
+  </div>
+
+  <div class="button-group">
+    <button class="btn btn-secondary" onclick="openHomework()">Homework</button>
+    <button class="btn btn-secondary" onclick="openAssignment()">Assignment</button>
+    <button class="btn btn-secondary" onclick="openAttendance()">Attendance</button>
+  </div>
+</div>
+
+<script>
+  // Replace this with values from login/session after backend login
+  const facultyName = sessionStorage.getItem("facultyName") || "Faculty Name";
+  const facultyID = sessionStorage.getItem("facultyID") || "FAC123";
+  const qualification = sessionStorage.getItem("facultyQualification") || "M.Sc, B.Ed";
+  const handledClasses = sessionStorage.getItem("handledClasses") || "6A, 6B";
+  const classTeacher = sessionStorage.getItem("classTeacherClass") || "6A";
+
+  document.getElementById("facultyName").innerText = facultyName;
+  document.getElementById("facultyID").innerText = facultyID;
+  document.getElementById("facultyQualification").innerText = qualification;
+  document.getElementById("handledClasses").innerText = handledClasses;
+  document.getElementById("classTeacherOf").innerText = classTeacher;
+
+  function openHomework() {
+    sessionStorage.setItem("className", classTeacher);
+    window.location.href = "homework.html";
+  }
+
+  function openAssignment() {
+    sessionStorage.setItem("className", classTeacher);
+    window.location.href = "assignment.html";
+  }
+
+  function openAttendance() {
+    const selectedDate = prompt("Enter date for attendance (YYYY-MM-DD):");
+    if (selectedDate) {
+      sessionStorage.setItem("selectedDate", selectedDate);
+      sessionStorage.setItem("className", classTeacher);
+      window.location.href = "attendance.html";
+    }
+  }
+</script>
+
+</body>
+</html>

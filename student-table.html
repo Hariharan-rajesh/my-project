@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .icons button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .icons button:hover {
+      background-color: #218838;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    td {
+      background-color: #f9f9f9;
+    }
+
+    .remove-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: #c82333;
+    }
+
+    .form-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .form-popup input, .form-popup textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .form-popup button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-popup button:first-of-type {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .form-popup button:last-of-type {
+      background-color: #6c757d;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Management - <span id="className"></span></h2>
+
+  <div class="container">
+    <!-- Left Section: Add Student -->
+    <div class="section">
+      <div class="icons">
+        <button onclick="openForm()">➕ Add Student</button>
+      </div>
+      <div class="form-popup" id="studentForm">
+        <h3>Add Student</h3>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="regNo" placeholder="Register No">
+        <input type="date" id="dob">
+        <input type="text" id="bloodGroup" placeholder="Blood Group">
+        <input type="text" id="parent" placeholder="Parent Name">
+        <input type="text" id="contact" placeholder="Contact">
+        <input type="text" id="community" placeholder="Community">
+        <input type="text" id="religion" placeholder="Religion">
+        <input type="text" id="address" placeholder="Address">
+        <button onclick="addStudent()">Add</button>
+        <button onclick="closeForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Right Section: Student List -->
+    <div class="section">
+      <table id="studentTable">
+        <tr>
+          <th>S.No</th>
+          <th>Register No</th>
+          <th>Name</th>
+          <th>DOB</th>
+          <th>Blood Group</th>
+          <th>Parent Name</th>
+          <th>Contact</th>
+          <th>Remove</th>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let urlParams = new URLSearchParams(window.location.search);
+    let selectedClass = urlParams.get("class");
+    document.getElementById("className").textContent = selectedClass;
+
+    function openForm() {
+      document.getElementById("studentForm").style.display = "block";
+    }
+
+    function closeForm() {
+      document.getElementById("studentForm").style.display = "none";
+    }
+
+    function addStudent() {
+    let studentData = {
+        class: selectedClass,
+        name: document.getElementById("name").value,
+        regNo: document.getElementById("regNo").value,
+        dob: document.getElementById("dob").value,
+        bloodGroup: document.getElementById("bloodGroup").value,
+        parent: document.getElementById("parent").value,
+        contact: document.getElementById("contact").value,
+        community: document.getElementById("community").value,
+        religion: document.getElementById("religion").value,
+        address: document.getElementById("address").value
+    };
+
+    fetch("add_student.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(studentData)
+    })
+    .then(response => response.text())
+    .then(message => {
+        alert(message);
+        closeForm();
+
+        // Insert row manually in table
+        let table = document.getElementById("studentTable");
+        let newRow = table.insertRow();
+
+        let rowCount = table.rows.length; // Number of existing rows
+        newRow.innerHTML = `
+            <td>${rowCount - 1}</td>
+            <td>${studentData.regNo}</td>
+            <td>${studentData.name}</td>
+            <td>${studentData.dob}</td>
+            <td>${studentData.bloodGroup}</td>
+            <td>${studentData.parent}</td>
+            <td>${studentData.contact}</td>
+            <td><button class="remove-btn" onclick="removeStudent('${studentData.regNo}',this)">❌</button></td>
+        `;
+
+        // Also fetch updated list from database
+        fetchStudents();
+    });
+}
+
+    function fetchStudents() {
+      fetch(`fetch_students.php?class=${selectedClass}`)
+        .then(response => response.json())
+        .then(data => {
+          let table = document.getElementById("studentTable");
+          table.innerHTML = `<tr>
+            <th>S.No</th>
+            <th>Register No</th>
+            <th>Name</th>
+            <th>DOB</th>
+            <th>Blood Group</th>
+            <th>Parent Name</th>
+            <th>Contact</th>
+            <th>Remove</th>
+          </tr>`;
+
+          data.forEach((student, index) => {
+            let row = table.insertRow();
+            row.innerHTML = `
+              <td>${index + 1}</td>
+              <td>${student.regNo}</td>
+              <td>${student.name}</td>
+              <td>${student.dob}</td>
+              <td>${student.bloodGroup}</td>
+              <td>${student.parent}</td>
+              <td>${student.contact}</td>
+              <td><button class="remove-btn" onclick="removeStudent('${student.reg_no}', this)">❌</button></td>
+            `;
+          });
+        });
+    }
+   
+    function removeStudent(regNo) {
+  if (!confirm("Are you sure you want to delete this student?")) return;
+
+  fetch(`delete_student.php?regNo=${regNo}`)
+    .then(response => response.text())
+    .then(message => {
+      alert(message);
+      fetchStudents(); // Refresh table after deletion
+    })
+    .catch(error => console.error("Error:", error));
+}
+function removeStudent(regNo, btn) {
+    if (confirm("Are you sure you want to remove this student?")) {
+        fetch(`delete_student.php?regNo=${regNo}`, { method: "GET" })
+        .then(response => response.text())
+        .then(message => {
+            alert(message); // Show success or error message
+
+            if (message.includes("success")) {
+                btn.closest("tr").remove(); // Remove row from HTML table
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    }
+}
+
+
+    window.onload = fetchStudents;
+  </script>
+</body>
+</html>

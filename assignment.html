@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Assignment</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      background: white;
+      padding: 30px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin: 15px 0 5px;
+    }
+    select, input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .btns {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .submit-btn, .cancel-btn {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background-color: #007bff;
+      color: white;
+    }
+    .submit-btn:hover {
+      background-color: #0069d9;
+    }
+    .cancel-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+    .cancel-btn:hover {
+      background-color: #5a6268;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Submit Assignment</h2>
+
+  <div>
+    <strong>Class:</strong> <span id="className"></span><br>
+    <strong>Date:</strong> <span id="selectedDate"></span>
+  </div>
+
+  <form id="assignmentForm">
+    <label for="subject">Select Subject</label>
+    <select name="subject" id="subject" required>
+      <option value="">-- Select --</option>
+      <option value="Tamil">Tamil</option>
+      <option value="English">English</option>
+      <option value="Maths">Maths</option>
+      <option value="Science">Science</option>
+      <option value="Social Science">Social Science</option>
+    </select>
+
+    <label for="title">Assignment Title</label>
+    <input type="text" name="title" id="title" placeholder="Enter assignment title..." required>
+
+    <label for="submission_date">Submission Date</label>
+    <input type="date" name="submission_date" id="submission_date" required>
+
+    <div class="btns">
+      <button type="button" class="submit-btn" onclick="submitAssignment()">Submit</button>
+      <button type="button" class="cancel-btn" onclick="window.history.back()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const className = sessionStorage.getItem('className');
+  const facultyID = sessionStorage.getItem('facultyID');
+  const selectedDate = sessionStorage.getItem('selectedDate');
+
+  document.getElementById('className').innerText = className;
+  document.getElementById('selectedDate').innerText = selectedDate;
+
+  function submitAssignment() {
+    const form = document.getElementById('assignmentForm');
+    const formData = new FormData(form);
+
+    formData.append("class_name", className);
+    formData.append("faculty_id", facultyID);
+    formData.append("date", selectedDate);
+
+    fetch("php/save_assignment.php", {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+      alert(data);
+      window.location.href = "faculty-actions.html";
+    })
+    .catch(err => {
+      console.error("Error:", err);
+      alert("Error saving assignment.");
+    });
+  }
+</script>
+
+</body>
+</html>
